@@ -2108,7 +2108,7 @@ exports.checkFacultyEventRestriction = async (req, res) => {
     if (!activeEvents || activeEvents.length === 0) {
       return res.status(200).json({ actionRestricted: false });
     }
-    const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
+    const TWENTY_DAYS_MS = 20 * 24 * 60 * 60 * 1000;
     const now = new Date();
     for (const event of activeEvents) {
       const schedule = event.requestDetails?.eventDetails?.eventSchedule || [];
@@ -2120,7 +2120,7 @@ exports.checkFacultyEventRestriction = async (req, res) => {
       }, new Date(0));
       if (lastEventDate >= now) continue;
       const msSinceEnd = now - lastEventDate;
-      if (msSinceEnd > TEN_DAYS_MS) {
+      if (msSinceEnd > TWENTY_DAYS_MS) {
         const eventName = event.requestDetails?.eventDetails?.eventName || "a previous event";
         return res.status(200).json({
           actionRestricted: true,
