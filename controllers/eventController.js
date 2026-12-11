@@ -1,4 +1,4 @@
-﻿const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 const Event = require("../models/Event.js");
 
 const EventExpenditure = require("../models/EventExpenditure");
@@ -1601,7 +1601,10 @@ exports.getRequirementDetails = async (req, res) => {
       },
 
       refreshment: {
-        required: requirementDetails.transportRequired,
+        required: Boolean(
+          requirementDetails.refreshmentRequired ||
+            requirementDetails.foodRequired,
+        ),
         status: event.refreshmentDetails?.status || null,
       },
 
